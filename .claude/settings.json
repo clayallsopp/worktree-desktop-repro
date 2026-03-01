@@ -1,0 +1,24 @@
+{
+  "hooks": {
+    "WorktreeCreate": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash -c 'NAME=$(cat | jq -r .name); DIR=\"$(pwd)/custom-worktrees/$NAME\"; mkdir -p \"$(pwd)/custom-worktrees\" \"$(pwd)/logs\" && git worktree add \"$DIR\" >&2 && echo \"worktree created: $DIR\" > \"$(pwd)/logs/worktree-start-$(date +%s%N)\" && echo \"$DIR\"'"
+          }
+        ]
+      }
+    ],
+    "WorktreeRemove": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash -c 'WPATH=$(cat | jq -r .worktree_path); mkdir -p \"$(pwd)/logs\" && echo \"worktree removed: $WPATH\" > \"$(pwd)/logs/worktree-stop-$(date +%s%N)\"; git worktree remove \"$WPATH\" 2>/dev/null || rm -rf \"$WPATH\"'"
+          }
+        ]
+      }
+    ]
+  }
+}
